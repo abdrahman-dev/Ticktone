@@ -130,3 +130,7 @@ See [integrations/godot/README.md](integrations/godot/README.md) for options and
 Core behavior lives in `src/ticktone/` and is independent of Godot, Node.js, web frameworks, and UI libraries. Integration-specific code stays under `integrations/`. See [docs/architecture/OVERVIEW.md](docs/architecture/OVERVIEW.md) and [docs/development/ROADMAP.md](docs/development/ROADMAP.md).
 
 No machine learning, neural TTS, cloud APIs, or unnecessary frameworks are included.
+
+## License
+
+Ticktone is licensed under the [Apache License 2.0](LICENSE).

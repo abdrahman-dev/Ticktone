@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
@@ -8,10 +8,13 @@ version = "0.1.0"
 description = "Universal, lightweight procedural text-to-sound engine"
 readme = "README.md"
 requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 keywords = ["audio", "procedural", "sound", "text-to-sound"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3.12",
     "Topic :: Multimedia :: Sound/Audio",
@@ -45,6 +48,7 @@ exclude = [
 include = [
     "pyproject.toml",
     "README.md",
+    "LICENSE",
     "src/ticktone/**",
     "tests/**",
     "docs/**",
