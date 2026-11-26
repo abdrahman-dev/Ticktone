@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ticktone"
+version = "0.1.0"
+description = "Universal, lightweight procedural text-to-sound engine"
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["audio", "procedural", "sound", "text-to-sound"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+# Reserved for future development-time playback; the core generator does not
+# import or require sounddevice.
+playback = [
+    "sounddevice>=0.5",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ticktone"]
+exclude = [
+    "src/ticktone/interfaces/**",
+    "src/ticktone/runtime/**",
+    "src/ticktone/sdk/**",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "pyproject.toml",
+    "README.md",
+    "src/ticktone/**",
+    "tests/**",
+    "docs/**",
+    "examples/**/*.md",
+    "integrations/godot/**",
+]
+exclude = [
+    "**/*.wav",
+    "**/*.wave",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "**/.ruff_cache/**",
+    "integrations/godot/**/.godot/**",
+    "integrations/godot/**/*.import",
+    "integrations/godot/**/*.uid",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
